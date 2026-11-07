@@ -112,7 +112,7 @@ views:
                   font-weight: bold
                   position: absolute
                   transform: translate(0,0)
-                entity: media_player.denon_home_150
+                entity: media_player.studio_amp
                 title: Artist
                 attribute: media_artist
               - type: state-label
@@ -123,7 +123,7 @@ views:
                   font-weight: bold
                   position: absolute
                   transform: translate(0,0)
-                entity: media_player.denon_home_150
+                entity: media_player.studio_amp
                 title: Title
                 attribute: media_title
               - type: state-label
@@ -188,16 +188,16 @@ views:
                 title: Studio (B)
               - type: state-icon
                 style:
-                  top: 62%
-                  left: 14%
+                  top: 63%
+                  left: 10%
                   color: black
                   border: 1px solid gray
                   border-radius: 50%
                   background-color: rgba(255, 255, 255, 0.5)
-                entity: media_player.denon_home_150
+                entity: media_player.studio_amp
                 icon: mdi:speaker
                 state_color: true
-                title: Studio (SR)
+                title: Studio (Amp)
               - type: state-icon
                 style:
                   top: 57%
@@ -262,10 +262,10 @@ views:
                   border: 1px solid gray
                   border-radius: 50%
                   background-color: rgba(255, 255, 255, 0.5)
-                entity: switch.steampunk_high
+                entity: switch.horizon
                 icon: mdi:toy-brick
                 state_color: true
-                title: Steampunk (top)
+                title: Horizon
                 tap_action:
                   action: toggle
               - type: state-label
@@ -289,18 +289,6 @@ views:
                   transform: translate(0,0)
                 entity: sensor.3d_printer_humidity
                 title: 3d Printer Humidity
-              - type: state-icon
-                style:
-                  top: 70%
-                  left: 32%
-                  color: black
-                  border: 1px solid gray
-                  border-radius: 50%
-                  background-color: rgba(255, 255, 255, 0.5)
-                entity: media_player.denon_home_150
-                icon: mdi:speaker
-                state_color: true
-                title: Studio (SL)
               - type: state-icon
                 style:
                   top: 54%
@@ -492,20 +480,6 @@ views:
                 title: Dragonball
               - type: state-icon
                 style:
-                  top: 57%
-                  left: 32%
-                  color: black
-                  border: 1px solid gray
-                  border-radius: 50%
-                  background-color: rgba(255, 255, 255, 0.5)
-                entity: switch.spoolease
-                icon: mdi:paper-roll
-                state_color: true
-                tap_action:
-                  action: toggle
-                title: Spoolease
-              - type: state-icon
-                style:
                   top: 46%
                   left: 16%
                   color: black
@@ -518,6 +492,20 @@ views:
                 tap_action:
                   action: toggle
                 title: Zelda
+              - type: state-icon
+                style:
+                  top: 57%
+                  left: 32%
+                  color: black
+                  border: 1px solid gray
+                  border-radius: 50%
+                  background-color: rgba(255, 255, 255, 0.5)
+                entity: switch.spoolease
+                icon: mdi:paper-roll
+                state_color: true
+                tap_action:
+                  action: toggle
+                title: Spoolease
             image: /api/image/serve/3abd5e0ebdfff49159799716b17de00a/512x512
       - type: grid
         cards:
