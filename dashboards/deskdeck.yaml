@@ -214,7 +214,7 @@ views:
             grid_options:
               rows: auto
               columns: full
-            entity: media_player.denon_home_150_nv
+            entity: media_player.studio_amp
             name: Studio
             show_entity_picture: true
             hide_state: false
