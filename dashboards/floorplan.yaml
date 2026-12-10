@@ -9,6 +9,38 @@ views:
         cards:
           - type: picture-elements
             elements:
+              - type: state-label
+                style:
+                  left: 63px
+                  bottom: 40px
+                  color: white
+                  font-weight: bold
+                  position: absolute
+                  transform: translate(0,0)
+                entity: sensor.shelly_living_humidity
+                title: Humidity
+              - type: state-label
+                style:
+                  left: 0px
+                  bottom: 20px
+                  color: gray
+                  font-weight: bold
+                  position: absolute
+                  transform: translate(0,0)
+                entity: media_player.studio_amp
+                title: Artist
+                attribute: media_artist
+              - type: state-label
+                style:
+                  left: 0px
+                  bottom: 0px
+                  color: gray
+                  font-weight: bold
+                  position: absolute
+                  transform: translate(0,0)
+                entity: media_player.studio_amp
+                title: Title
+                attribute: media_title
               - type: state-icon
                 style:
                   top: 52%
@@ -104,38 +136,6 @@ views:
                 title: Music off
                 tap_action:
                   action: toggle
-              - type: state-label
-                style:
-                  left: 0px
-                  bottom: 20px
-                  color: gray
-                  font-weight: bold
-                  position: absolute
-                  transform: translate(0,0)
-                entity: media_player.studio_amp
-                title: Artist
-                attribute: media_artist
-              - type: state-label
-                style:
-                  left: 0px
-                  bottom: 0px
-                  color: gray
-                  font-weight: bold
-                  position: absolute
-                  transform: translate(0,0)
-                entity: media_player.studio_amp
-                title: Title
-                attribute: media_title
-              - type: state-label
-                style:
-                  left: 63px
-                  bottom: 40px
-                  color: white
-                  font-weight: bold
-                  position: absolute
-                  transform: translate(0,0)
-                entity: sensor.shelly_living_humidity
-                title: Humidity
               - type: state-icon
                 style:
                   left: 60%
@@ -506,6 +506,20 @@ views:
                 tap_action:
                   action: toggle
                 title: Spoolease
+              - type: state-icon
+                style:
+                  top: 76%
+                  left: 24%
+                  color: black
+                  border: 1px solid gray
+                  border-radius: 50%
+                  background-color: rgba(255, 255, 255, 0.5)
+                entity: light.deskbars
+                icon: mdi:led-strip-variant
+                tap_action:
+                  action: toggle
+                state_color: true
+                title: Desktop
             image: /api/image/serve/3abd5e0ebdfff49159799716b17de00a/512x512
       - type: grid
         cards:
