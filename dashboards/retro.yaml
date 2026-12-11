@@ -4,7 +4,7 @@ kiosk_mode:
 views:
   - type: custom:retro-controlpanel-card
     theme: amber
-    scale: 1.4
+    scale: 1.5
     rows:
       - entities:
           - type: table
@@ -47,21 +47,80 @@ views:
                 cells:  
                   - { type: seven_segment, entity: climate.small_floor }       
                   - { type: flip_switch, entity: switch.dragonball }   
-                  - { type: flip_switch, entity: switch.zelda }                                         
+                  - { type: flip_switch, entity: switch.zelda }           
+
+          - type: table
+            equal_columns: true
+            columns:
+              - { group: Bricks, header: "on/off", indicator: amber }              
+            rows:
+              - label: Neoncity
+                cells:
+                  - { type: flip_switch, entity: switch.neoncity }
+              - label: Steampunk
+                cells:                 
+                  - { type: flip_switch, entity: switch.steampunk_low }           
+              - label: Dune
+                cells:                 
+                  - { type: flip_switch, entity: switch.dune }               
+              - label: Astronaut
+                cells:
+                  - { type: flip_switch, entity: switch.astronaut }           
+              - label: Horizon
+                cells:                  
+                  - { type: flip_switch, entity: switch.horizon }     
+              - label: OnePiece
+                cells:                                          
+                  - { type: flip_switch, entity: switch.onepiece }                 
+              - label: Dragonball
+                cells:  
+                  - { type: flip_switch, entity: switch.dragonball }                       
 
           - type: group
             group_style: screwed
             label_style: dymo            
-            label: Bricks
-            entities:              
-              - { type: button, entity: scene.music_off_studio }   
-              - { type: button, entity: scene.chillen }    
-              - { type: button, entity: scene.gute_nachti }    
-              - { type: button, entity: scene.morning }                
+            label: 3d printer
+            entities:        
+              - type: table
+                equal_columns: true
+                columns:
+                  - { group: Temps, header: "°C" }       
+                  - { group: Times, header: "hh:mm" }                
+                rows:
+                  - label: Left Nozzle / Remaining
+                    cells:
+                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_left_nozzle_temperature }
+                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_remaining_time }                      
+                  - label: Right Nozzle
+                    cells:
+                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_right_nozzle_temperature }   
+                  - label: Bed
+                    cells:
+                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_bed_temperature }     
+                  - label: Chamber
+                    cells:
+                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_chamber_temperature }                                                            
 
-          - type: picture-elements
-            elements: []
-            image:
-              media_content_id: https://demo.home-assistant.io/stub_config/floorplan.png
-            camera_image: camera.g4_doorbell_pro_high_resolution_channel
+          - type: group
+            group_style: screwed
+            label_style: dymo            
+            label: Scenes
+            entities:    
+              - type: table
+                equal_columns: true
+                columns:
+                  - { group: Scenes, header: "on/off" }              
+                rows:
+                  - label: Music off
+                    cells:
+                      - { type: button, entity: scene.music_off_studio }  
+                  - label: Chillen
+                    cells:
+                      - { type: button, entity: scene.chillen }    
+                  - label: Gute Nachti
+                    cells:
+                      - { type: button, entity: scene.gute_nachti }   
+                  - label: Morning
+                    cells:
+                      - { type: button, entity: scene.morning }                
 
