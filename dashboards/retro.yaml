@@ -4,58 +4,64 @@ kiosk_mode:
 views:
   - type: custom:retro-controlpanel-card
     theme: amber
-    scale: 1.0
+    scale: 1.4
     rows:
       - entities:
-          - type: group
-            group_style: none
-            entities:            
-            - type: group
-              group_style: screwed
-              label_style: dymo
-              label: Temps
-              entities:
-                - { type: seven_segment, entity: climate.kitchen }
-                - { type: seven_segment, entity: climate.living_room_l}
-                - { type: seven_segment, entity: climate.living_room_r }
-                - { type: seven_segment, entity: climate.bedroom }     
-                - { type: seven_segment, entity: climate.studio_l }
-                - { type: seven_segment, entity: climate.studio_r }
-                - { type: seven_segment, entity: climate.small_bathroom }           
-                - { type: seven_segment, entity: climate.small_floor }          
-          - type: group
-            group_style: none
-            entities:            
-            - type: group
-              group_style: screwed
-              label_style: dymo
-              label: Scenes
-              entities:
-                - { type: button, entity: scene.music_off_studio }
-                - { type: button, entity: scene.chillen }
-                - { type: button, entity: scene.gute_nachti }   
-                - { type: button, entity: scene.morning }          
-            - type: group
-              group_style: screwed
-              label_style: dymo
-              label: Switches
-              entities:
-                - { type: flip_switch, entity: switch.dmx }
-                - { type: flip_switch, entity: switch.fridge }
-                - { type: flip_switch, entity: switch.fridge }
+          - type: table
+            equal_columns: true
+            columns:
+              - { group: Temps, header: "°C" }
+              - { group: Bricks, header: "on/off", indicator: amber }
+              - { group: Switches, header: "on/off", indicator: amber }                  
+            rows:
+              - label: Kitchen / Neoncity / DMX
+                cells:
+                  - { type: seven_segment, entity: climate.kitchen }
+                  - { type: flip_switch, entity: switch.neoncity }
+                  - { type: flip_switch, entity: switch.dmx }         
+              - label: Living (L) / Steampunk / Fridge
+                cells:                 
+                  - { entity: climate.living_room_l } 
+                  - { type: flip_switch, entity: switch.steampunk_low }     
+                  - { type: flip_switch, entity: switch.fridge }           
+              - label: Living (R) / Dune / x2d
+                cells:                 
+                  - { entity: climate.living_room_r } 
+                  - { type: flip_switch, entity: switch.dune }
+                  - { type: flip_switch, entity: switch.x2d }                 
+              - label: Studio (L) / Astronaut / Gamebox
+                cells:
+                  - { type: seven_segment, entity: climate.studio_l }
+                  - { type: flip_switch, entity: switch.astronaut }  
+                  - { type: flip_switch, entity: switch.gameboy }              
+              - label: Studio (R) / Horizon
+                cells:                  
+                  - { type: seven_segment, entity: climate.studio_r }
+                  - { type: flip_switch, entity: switch.horizon }     
+              - label: Bathroom / OnePiece / Balrog
+                cells:                                          
+                  - { type: seven_segment, entity: climate.small_bathroom }    
+                  - { type: flip_switch, entity: switch.onepiece }   
+                  - { type: flip_switch, entity: switch.balrog }              
+              - label: Floor / Dragonball / Zelda
+                cells:  
+                  - { type: seven_segment, entity: climate.small_floor }       
+                  - { type: flip_switch, entity: switch.dragonball }   
+                  - { type: flip_switch, entity: switch.zelda }                                         
+
           - type: group
             group_style: screwed
             label_style: dymo            
             label: Bricks
             entities:              
-              - { type: flip_switch, entity: switch.neoncity }
-              - { type: flip_switch, entity: switch.steampunk_low }              
-              - { type: flip_switch, entity: switch.dune }
-              - { type: flip_switch, entity: switch.astronaut }
-              - { type: flip_switch, entity: switch.horizon }
-              - { type: flip_switch, entity: switch.onepiece }     
-              - { type: flip_switch, entity: switch.dragonball }
-              - { type: flip_switch, entity: switch.gameboy }
-              - { type: flip_switch, entity: switch.balrog }
-              - { type: flip_switch, entity: switch.zelda }              
+              - { type: button, entity: scene.music_off_studio }   
+              - { type: button, entity: scene.chillen }    
+              - { type: button, entity: scene.gute_nachti }    
+              - { type: button, entity: scene.morning }                
+
+          - type: picture-elements
+            elements: []
+            image:
+              media_content_id: https://demo.home-assistant.io/stub_config/floorplan.png
+            camera_image: camera.g4_doorbell_pro_high_resolution_channel
 
