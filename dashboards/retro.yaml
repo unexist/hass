@@ -4,123 +4,171 @@ kiosk_mode:
 views:
   - type: custom:retro-controlpanel-card
     theme: amber
-    scale: 1.5
+    scale: 1.4
     rows:
       - entities:
           - type: table
             equal_columns: true
             columns:
-              - { group: Temps, header: "°C" }
-              - { group: Bricks, header: "on/off", indicator: amber }
-              - { group: Switches, header: "on/off", indicator: amber }                  
+              - group: Temps
+                header: °C
+              - group: Bricks
+                header: on/off
+                indicator: amber
+              - group: Switches
+                header: on/off
+                indicator: amber
             rows:
               - label: Kitchen / Neoncity / DMX
                 cells:
-                  - { type: seven_segment, entity: climate.kitchen }
-                  - { type: flip_switch, entity: switch.neoncity }
-                  - { type: flip_switch, entity: switch.dmx }         
+                  - type: seven_segment
+                    entity: climate.kitchen
+                  - type: flip_switch
+                    entity: switch.neoncity
+                  - type: flip_switch
+                    entity: switch.dmx
               - label: Living (L) / Steampunk / Fridge
-                cells:                 
-                  - { entity: climate.living_room_l } 
-                  - { type: flip_switch, entity: switch.steampunk_low }     
-                  - { type: flip_switch, entity: switch.fridge }           
+                cells:
+                  - entity: climate.living_room_l
+                  - type: flip_switch
+                    entity: switch.steampunk_low
+                  - type: flip_switch
+                    entity: switch.fridge
               - label: Living (R) / Dune / x2d
-                cells:                 
-                  - { entity: climate.living_room_r } 
-                  - { type: flip_switch, entity: switch.dune }
-                  - { type: flip_switch, entity: switch.x2d }                 
-              - label: Studio (L) / Astronaut / Gamebox
                 cells:
-                  - { type: seven_segment, entity: climate.studio_l }
-                  - { type: flip_switch, entity: switch.astronaut }  
-                  - { type: flip_switch, entity: switch.gameboy }              
+                  - entity: climate.living_room_r
+                  - type: flip_switch
+                    entity: switch.dune
+                  - type: flip_switch
+                    entity: switch.x2d
+              - label: Studio (L) / Astronaut / Gameboy
+                cells:
+                  - type: seven_segment
+                    entity: climate.studio_l
+                  - type: flip_switch
+                    entity: switch.astronaut
+                  - type: flip_switch
+                    entity: switch.gameboy
               - label: Studio (R) / Horizon
-                cells:                  
-                  - { type: seven_segment, entity: climate.studio_r }
-                  - { type: flip_switch, entity: switch.horizon }     
+                cells:
+                  - type: seven_segment
+                    entity: climate.studio_r
+                  - type: flip_switch
+                    entity: switch.horizon
               - label: Bathroom / OnePiece / Balrog
-                cells:                                          
-                  - { type: seven_segment, entity: climate.small_bathroom }    
-                  - { type: flip_switch, entity: switch.onepiece }   
-                  - { type: flip_switch, entity: switch.balrog }              
+                cells:
+                  - type: seven_segment
+                    entity: climate.small_bathroom
+                  - type: flip_switch
+                    entity: switch.onepiece
+                  - type: flip_switch
+                    entity: switch.balrog
               - label: Floor / Dragonball / Zelda
-                cells:  
-                  - { type: seven_segment, entity: climate.small_floor }       
-                  - { type: flip_switch, entity: switch.dragonball }   
-                  - { type: flip_switch, entity: switch.zelda }           
-
-          - type: table
-            equal_columns: true
-            columns:
-              - { group: Bricks, header: "on/off", indicator: amber }              
-            rows:
-              - label: Neoncity
                 cells:
-                  - { type: flip_switch, entity: switch.neoncity }
-              - label: Steampunk
-                cells:                 
-                  - { type: flip_switch, entity: switch.steampunk_low }           
-              - label: Dune
-                cells:                 
-                  - { type: flip_switch, entity: switch.dune }               
-              - label: Astronaut
-                cells:
-                  - { type: flip_switch, entity: switch.astronaut }           
-              - label: Horizon
-                cells:                  
-                  - { type: flip_switch, entity: switch.horizon }     
-              - label: OnePiece
-                cells:                                          
-                  - { type: flip_switch, entity: switch.onepiece }                 
-              - label: Dragonball
-                cells:  
-                  - { type: flip_switch, entity: switch.dragonball }                       
-
+                  - type: seven_segment
+                    entity: climate.small_floor
+                  - type: flip_switch
+                    entity: switch.dragonball
+                  - type: flip_switch
+                    entity: switch.zelda
           - type: group
             group_style: screwed
-            label_style: dymo            
+            label_style: dymo
             label: 3d printer
-            entities:        
+            entities:
               - type: table
                 equal_columns: true
                 columns:
-                  - { group: Temps, header: "°C" }       
-                  - { group: Times, header: "hh:mm" }                
+                  - group: Temps
+                    header: °C
+                  - group: Times
+                    header: hh:mm
                 rows:
                   - label: Left Nozzle / Remaining
                     cells:
-                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_left_nozzle_temperature }
-                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_remaining_time }                      
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_left_nozzle_temperature
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_remaining_time
                   - label: Right Nozzle
                     cells:
-                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_right_nozzle_temperature }   
-                  - label: Bed
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_right_nozzle_temperature
+                  - label: Bed / Start
                     cells:
-                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_bed_temperature }     
-                  - label: Chamber
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_bed_temperature
+                  - label: Chamber / End
                     cells:
-                      - { type: seven_segment, entity: sensor.x2d_20p6bj631101145_chamber_temperature }                                                            
-
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_chamber_temperature
+                      - type: vu_meter
+                        entity: sensor.x2d_20p6bj631101145_print_progress
           - type: group
             group_style: screwed
-            label_style: dymo            
-            label: Scenes
-            entities:    
+            label_style: dymo
+            label: Music
+            entities:
               - type: table
                 equal_columns: true
                 columns:
-                  - { group: Scenes, header: "on/off" }              
+                  - group: Player
+                    header: volume
+                rows:
+                  - label: Studio
+                    cells:
+                      - type: gauge
+                        entity: media_player.studio_amp
+                        attribute: volume_level
+                        min: 0
+                        max: 1
+                  - label: Chillen
+                    cells:
+                      - type: gauge
+                        entity: media_player.kitchen
+                        attribute: volume_level
+                        min: 0
+                        max: 1                        
+                  - label: Bathroom
+                    cells:
+                      - type: gauge
+                        entity: media_player.bathroom
+                        attribute: volume_level
+                        min: 0
+                        max: 1                        
+                  - label: Fitness
+                    cells:
+                      - type: gauge
+                        entity: media_player.fitness
+                        attribute: volume_level
+                        min: 0
+                        max: 1
+                        
+          - type: group
+            group_style: screwed
+            label_style: dymo
+            label: Scenes
+            entities:
+              - type: table
+                equal_columns: true
+                columns:
+                  - group: Scenes
+                    header: activate
                 rows:
                   - label: Music off
                     cells:
-                      - { type: button, entity: scene.music_off_studio }  
+                      - type: button
+                        entity: scene.music_off_studio
                   - label: Chillen
                     cells:
-                      - { type: button, entity: scene.chillen }    
+                      - type: button
+                        entity: scene.chillen
                   - label: Gute Nachti
                     cells:
-                      - { type: button, entity: scene.gute_nachti }   
+                      - type: button
+                        entity: scene.gute_nachti
                   - label: Morning
                     cells:
-                      - { type: button, entity: scene.morning }                
+                      - type: button
+                        entity: scene.morning
 
