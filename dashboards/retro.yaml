@@ -1,0 +1,50 @@
+kiosk_mode:
+  hide_header: true
+  hide_sidebar: '{{ is_state("input_boolean.hide_sidebar", "on") }}'
+views:
+  - type: custom:retro-controlpanel-card
+    theme: amber
+    label_style: etched
+    scale: 1.0
+    rows:
+      - entities:
+          - entity: sensor.cabin_temperature
+            type: seven_segment
+            num_digits: 4
+            leading_zeros: true
+            maximum_fraction_digits: 1
+            unit: °C
+          - entity: sensor.signal_strength
+            type: vu_meter
+            min: 0
+            max: 100
+            segments: 10
+            green_threshold: 60
+            yellow_threshold: 85
+          - entity: input_boolean.power
+            type: flip_switch
+          - type: group
+            group_style: screwed
+            label: Lights
+            entities:
+              - { type: flip_switch, entity: switch.dmx }
+              - { type: flip_switch, entity: switch.fridge }
+              - { type: flip_switch, entity: switch.fridge }
+              - { type: flip_switch, entity: switch.x2d }
+              - { type: flip_switch, entity: switch.neoncity }              
+      - entities:
+          - entity: sensor.speed
+            type: gauge
+            min: 0
+            max: 120
+            unit: km/h
+            major_ticks: 5
+            minor_ticks: 4
+          - entity: input_button.fire
+            type: button
+            color: red
+            text: FIRE
+          - entity: script.launch_sequence
+            type: button
+            color: amber
+            text: LAUNCH
