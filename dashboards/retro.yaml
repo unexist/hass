@@ -7,29 +7,42 @@ views:
     scale: 1.0
     rows:
       - entities:
-          - entity: sensor.cabin_temperature
-            type: seven_segment
-            num_digits: 4
-            leading_zeros: true
-            maximum_fraction_digits: 1
-            unit: °C
-          - entity: sensor.signal_strength
-            type: vu_meter
-            min: 0
-            max: 100
-            segments: 10
-            green_threshold: 60
-            yellow_threshold: 85
-          - entity: input_boolean.power
-            type: flip_switch
           - type: group
-            group_style: screwed
-            label_style: dymo
-            label: Switches
-            entities:
-              - { type: flip_switch, entity: switch.dmx }
-              - { type: flip_switch, entity: switch.fridge }
-              - { type: flip_switch, entity: switch.fridge }
+            group_style: none
+            entities:            
+            - type: group
+              group_style: screwed
+              label_style: dymo
+              label: Temps
+              entities:
+                - { type: seven_segment, entity: climate.kitchen }
+                - { type: seven_segment, entity: climate.living_room_l}
+                - { type: seven_segment, entity: climate.living_room_r }
+                - { type: seven_segment, entity: climate.bedroom }     
+                - { type: seven_segment, entity: climate.studio_l }
+                - { type: seven_segment, entity: climate.studio_r }
+                - { type: seven_segment, entity: climate.small_bathroom }           
+                - { type: seven_segment, entity: climate.small_floor }          
+          - type: group
+            group_style: none
+            entities:            
+            - type: group
+              group_style: screwed
+              label_style: dymo
+              label: Scenes
+              entities:
+                - { type: button, entity: scene.music_off_studio }
+                - { type: button, entity: scene.chillen }
+                - { type: button, entity: scene.gute_nachti }   
+                - { type: button, entity: scene.morning }          
+            - type: group
+              group_style: screwed
+              label_style: dymo
+              label: Switches
+              entities:
+                - { type: flip_switch, entity: switch.dmx }
+                - { type: flip_switch, entity: switch.fridge }
+                - { type: flip_switch, entity: switch.fridge }
           - type: group
             group_style: screwed
             label_style: dymo            
@@ -45,20 +58,4 @@ views:
               - { type: flip_switch, entity: switch.gameboy }
               - { type: flip_switch, entity: switch.balrog }
               - { type: flip_switch, entity: switch.zelda }              
-      - entities:
-          - entity: sensor.speed
-            type: gauge
-            min: 0
-            max: 120
-            unit: km/h
-            major_ticks: 5
-            minor_ticks: 4
-          - entity: input_button.fire
-            type: button
-            color: red
-            text: FIRE
-          - entity: script.launch_sequence
-            type: button
-            color: amber
-            text: LAUNCH
 
