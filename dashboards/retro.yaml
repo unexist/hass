@@ -4,7 +4,6 @@ kiosk_mode:
 views:
   - type: custom:retro-controlpanel-card
     theme: amber
-    label_style: etched
     scale: 1.0
     rows:
       - entities:
@@ -25,13 +24,27 @@ views:
             type: flip_switch
           - type: group
             group_style: screwed
-            label: Lights
+            label_style: dymo
+            label: Switches
             entities:
               - { type: flip_switch, entity: switch.dmx }
               - { type: flip_switch, entity: switch.fridge }
               - { type: flip_switch, entity: switch.fridge }
-              - { type: flip_switch, entity: switch.x2d }
-              - { type: flip_switch, entity: switch.neoncity }              
+          - type: group
+            group_style: screwed
+            label_style: dymo            
+            label: Bricks
+            entities:              
+              - { type: flip_switch, entity: switch.neoncity }
+              - { type: flip_switch, entity: switch.steampunk_low }              
+              - { type: flip_switch, entity: switch.dune }
+              - { type: flip_switch, entity: switch.astronaut }
+              - { type: flip_switch, entity: switch.horizon }
+              - { type: flip_switch, entity: switch.onepiece }     
+              - { type: flip_switch, entity: switch.dragonball }
+              - { type: flip_switch, entity: switch.gameboy }
+              - { type: flip_switch, entity: switch.balrog }
+              - { type: flip_switch, entity: switch.zelda }              
       - entities:
           - entity: sensor.speed
             type: gauge
@@ -48,3 +61,4 @@ views:
             type: button
             color: amber
             text: LAUNCH
+
