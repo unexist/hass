@@ -4,7 +4,7 @@ kiosk_mode:
 views:
   - type: custom:retro-controlpanel-card
     theme: amber
-    scale: 1.4
+    scale: 1.3
     rows:
       - entities:
           - type: table
@@ -48,7 +48,7 @@ views:
                   - type: flip_switch
                     entity: switch.astronaut
                   - type: flip_switch
-                    entity: switch.hollowknight
+                    entity: switch.gameboy
               - label: Studio (R) / Horizon / NES
                 cells:
                   - type: seven_segment
@@ -56,7 +56,7 @@ views:
                   - type: flip_switch
                     entity: switch.horizon
                   - type: flip_switch
-                    entity: switch.nes               
+                    entity: switch.steampunk_high
               - label: Bathroom / OnePiece / Balrog
                 cells:
                   - type: seven_segment
@@ -92,61 +92,30 @@ views:
                         entity: sensor.x2d_20p6bj631101145_left_nozzle_temperature
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_remaining_time
+                        display_mode: number
                   - label: Right Nozzle
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_right_nozzle_temperature
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_start_time
+                        display_mode: time                       
                   - label: Bed
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_bed_temperature
+                      - type: seven_segment
+                        entity: sensor.x2d_20p6bj631101145_end_time
+                        display_mode: time                            
                   - label: Chamber / Progress
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_chamber_temperature
-                      - type: gauge
+                      - type: vu_meter
                         entity: sensor.x2d_20p6bj631101145_print_progress
                         min: 0
                         max: 100
-          - type: group
-            group_style: screwed
-            label_style: dymo
-            label: Music
-            entities:
-              - type: table
-                equal_columns: true
-                columns:
-                  - group: Player
-                    header: volume
-                rows:
-                  - label: Studio
-                    cells:
-                      - type: gauge
-                        entity: media_player.studio_amp
-                        attribute: volume_level
-                        min: 0
-                        max: 1
-                  - label: Chillen
-                    cells:
-                      - type: gauge
-                        entity: media_player.kitchen
-                        attribute: volume_level
-                        min: 0
-                        max: 1
-                  - label: Bathroom
-                    cells:
-                      - type: gauge
-                        entity: media_player.bathroom
-                        attribute: volume_level
-                        min: 0
-                        max: 1
-                  - label: Fitness
-                    cells:
-                      - type: gauge
-                        entity: media_player.fitness
-                        attribute: volume_level
-                        min: 0
-                        max: 1
+                        
           - type: group
             group_style: screwed
             label_style: dymo
@@ -174,4 +143,60 @@ views:
                     cells:
                       - type: button
                         entity: scene.morning
+                        
+          - type: group
+            group_style: screwed
+            label_style: dymo
+            label: Music
+            entities:
+              - type: table
+                equal_columns: true
+                columns:
+                  - group: Studio
+                  - group: Kitchen
+                  - group: Bathroom
+                  - group: Fitness
+                rows:
+                  - label: Volume
+                    cells:
+                      - type: gauge
+                        entity: media_player.studio_amp
+                        attribute: volume_level
+                        min: 0
+                        max: 1
+                      - type: gauge
+                        entity: media_player.kitchen
+                        attribute: volume_level
+                        min: 0
+                        max: 1
+                      - type: gauge
+                        entity: media_player.bathroom
+                        attribute: volume_level
+                        min: 0
+                        max: 1
+                      - type: gauge
+                        entity: media_player.fitness
+                        attribute: volume_level
+                        min: 0
+                        max: 1
+                  - label: Track
+                    cells:
+                      - type: seven_segment
+                        entity: media_player.studio_amp
+                        attribute: media_title
+                        num_digits: 20
+                      - type: seven_segment
+                        entity: media_player.kitchen
+                        attribute: media_title
+                        num_digits: 20                       
+                      - type: seven_segment
+                        entity: media_player.bathroom
+                        attribute: media_title
+                        num_digits: 20                        
+                      - type: seven_segment
+                        entity: media_player.fitness
+                        attribute: media_title
+                        num_digits: 20                        
+                        
+
 
