@@ -93,20 +93,20 @@ views:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_remaining_time
                         display_mode: number
-                  - label: Right Nozzle
+                  - label: Right Nozzle / Start
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_right_nozzle_temperature
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_start_time
-                        display_mode: time                       
-                  - label: Bed
+                        display_mode: time
+                  - label: Bed / End
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_bed_temperature
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_end_time
-                        display_mode: time                            
+                        display_mode: time
                   - label: Chamber / Progress
                     cells:
                       - type: seven_segment
@@ -115,7 +115,6 @@ views:
                         entity: sensor.x2d_20p6bj631101145_print_progress
                         min: 0
                         max: 100
-                        
           - type: group
             group_style: screwed
             label_style: dymo
@@ -143,7 +142,6 @@ views:
                     cells:
                       - type: button
                         entity: scene.morning
-                        
           - type: group
             group_style: screwed
             label_style: dymo
@@ -188,15 +186,13 @@ views:
                       - type: seven_segment
                         entity: media_player.kitchen
                         attribute: media_title
-                        num_digits: 20                       
+                        num_digits: 20
                       - type: seven_segment
                         entity: media_player.bathroom
                         attribute: media_title
-                        num_digits: 20                        
+                        num_digits: 20
                       - type: seven_segment
                         entity: media_player.fitness
                         attribute: media_title
-                        num_digits: 20                        
-                        
-
+                        num_digits: 20
 
