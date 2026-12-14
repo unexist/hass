@@ -41,20 +41,22 @@ views:
                     entity: switch.dune
                   - type: flip_switch
                     entity: switch.x2d
-              - label: Studio (L) / Astronaut / Gameboy
+              - label: Studio (L) / Astronaut / HollowKnight
                 cells:
                   - type: seven_segment
                     entity: climate.studio_l
                   - type: flip_switch
                     entity: switch.astronaut
                   - type: flip_switch
-                    entity: switch.gameboy
-              - label: Studio (R) / Horizon
+                    entity: switch.hollowknight
+              - label: Studio (R) / Horizon / NES
                 cells:
                   - type: seven_segment
                     entity: climate.studio_r
                   - type: flip_switch
                     entity: switch.horizon
+                  - type: flip_switch
+                    entity: switch.nes               
               - label: Bathroom / OnePiece / Balrog
                 cells:
                   - type: seven_segment
@@ -94,16 +96,18 @@ views:
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_right_nozzle_temperature
-                  - label: Bed / Start
+                  - label: Bed
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_bed_temperature
-                  - label: Chamber / End
+                  - label: Chamber / Progress
                     cells:
                       - type: seven_segment
                         entity: sensor.x2d_20p6bj631101145_chamber_temperature
-                      - type: vu_meter
+                      - type: gauge
                         entity: sensor.x2d_20p6bj631101145_print_progress
+                        min: 0
+                        max: 100
           - type: group
             group_style: screwed
             label_style: dymo
@@ -128,14 +132,14 @@ views:
                         entity: media_player.kitchen
                         attribute: volume_level
                         min: 0
-                        max: 1                        
+                        max: 1
                   - label: Bathroom
                     cells:
                       - type: gauge
                         entity: media_player.bathroom
                         attribute: volume_level
                         min: 0
-                        max: 1                        
+                        max: 1
                   - label: Fitness
                     cells:
                       - type: gauge
@@ -143,7 +147,6 @@ views:
                         attribute: volume_level
                         min: 0
                         max: 1
-                        
           - type: group
             group_style: screwed
             label_style: dymo
